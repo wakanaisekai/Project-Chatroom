@@ -1,12 +1,20 @@
 var stompClient = null;
-var username = generateUsername();
-function generateUsername(){
-    var adjectives = ["happy", "sad", "Lonely", "curious"];
-    var nouns = ["mouse","pig", "horse" , "dog", "cat"];
-    var adjective = adjectives[Math.floor(Math.random()*adjectives.length)];
-    var noun = nouns[Math.floor(Math.random()* nouns.length)];
-    return adjective+noun+Math.floor(Math.random()*1000);
-}
+var username = null;
+
+fetch('api/me').then(function(response){
+    if(!response.ok){
+        window.location.href = '/login.html'
+        return;
+    }
+
+    return response.json();
+}).then(function(user){
+    if(!user){
+        return;
+    }
+    username = user.username;
+    connect();
+});
 
 function connect(){
     var socket = new SockJS('/ws');
@@ -31,5 +39,3 @@ function showMessage(message) {
     messageElement.appendChild(document.createTextNode(message.username + ": " + message.content));
     messagesDiv.appendChild(messageElement);
 }
-
-connect();
