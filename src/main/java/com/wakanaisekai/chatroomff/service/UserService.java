@@ -35,6 +35,7 @@ public class UserService {
         String encodedPassword = passwordEncoder.encode(request.getPassword());
 
         User user = new User(username, encodedPassword);
+        userRepository.save(user);
         return user;
     }
 }
